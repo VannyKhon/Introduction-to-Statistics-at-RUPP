@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            /* Darkened colors significantly for higher contrast */
+                            dark: '#0E1415', /* Was #2D4244 - now almost black with a teal tint */
+                            mid: '#2A3D3F',  /* Was #517679 - now a much darker secondary color */
+                            light: '#E6EBEB',
+                            bg: '#F5F7F7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-bg font-sans text-brand-dark antialiased selection:bg-brand-mid selection:text-white relative min-h-screen overflow-x-hidden flex flex-col">
+
+    <!-- Colorful Square Art (Fixed to Bottom Right, Various Sizes) -->
+    <div id="art-squares" class="fixed bottom-16 right-16 z-0 pointer-events-none opacity-90 w-[450px] h-[221px] transition-opacity duration-500">
+        
+        <!-- Tomato Red Die (Left) -->
+        <div class="absolute bottom-2 right-[352px] w-16 h-[74px] -rotate-12">
+            <svg viewBox="0 0 174 200" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                <!-- Top Face (4) -->
+                <g transform="matrix(0.866, 0.5, -0.866, 0.5, 86.6, 0)">
+                    <rect width="100" height="100" fill="#FF8E8E"/>
+                    <circle cx="30" cy="30" r="12" fill="#FFFFFF"/>
+                    <circle cx="70" cy="30" r="12" fill="#FFFFFF"/>
+                    <circle cx="30" cy="70" r="12" fill="#FFFFFF"/>
+                    <circle cx="70" cy="70" r="12" fill="#FFFFFF"/>
+                </g>
+                <!-- Left Face (5) -->
+                <g transform="matrix(0.866, 0.5, 0, 1, 0, 50)">
+                    <rect width="100" height="100" fill="#FF6B6B"/>
+                    <circle cx="28" cy="28" r="12" fill="#FFFFFF"/>
+                    <circle cx="72" cy="28" r="12" fill="#FFFFFF"/>
+                    <circle cx="50" cy="50" r="12" fill="#FFFFFF"/>
+                    <circle cx="28" cy="72" r="12" fill="#FFFFFF"/>
+                    <circle cx="72" cy="72" r="12" fill="#FFFFFF"/>
+                </g>
+                <!-- Right Face (6) -->
+                <g transform="matrix(0.866, -0.5, 0, 1, 86.6, 100)">
+                    <rect width="100" height="100" fill="#E05959"/>
+                    <circle cx="28" cy="25" r="11" fill="#FFFFFF"/>
+                    <circle cx="28" cy="50" r="11" fill="#FFFFFF"/>
+                    <circle cx="28" cy="75" r="11" fill="#FFFFFF"/>
+                    <circle cx="72" cy="25" r="11" fill="#FFFFFF"/>
+                    <circle cx="72" cy="50" r="11" fill="#FFFFFF"/>
+                    <circle cx="72" cy="75" r="11" fill="#FFFFFF"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Biggest Teal Die (Center) -->
+        <div class="absolute bottom-0 right-32 w-48 h-[221px]">
+            <svg viewBox="0 0 174 200" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                <!-- Top Face (2) -->
+                <g transform="matrix(0.866, 0.5, -0.866, 0.5, 86.6, 0)">
+                    <rect width="100" height="100" fill="#6EE2DA"/>
+                    <circle cx="30" cy="30" r="14" fill="#FFFFFF"/>
+                    <circle cx="70" cy="70" r="14" fill="#FFFFFF"/>
+                </g>
+                <!-- Left Face (3) -->
+                <g transform="matrix(0.866, 0.5, 0, 1, 0, 50)">
+                    <rect width="100" height="100" fill="#4ECDC4"/>
+                    <circle cx="25" cy="25" r="14" fill="#FFFFFF"/>
+                    <circle cx="50" cy="50" r="14" fill="#FFFFFF"/>
+                    <circle cx="75" cy="75" r="14" fill="#FFFFFF"/>
+                </g>
+                <!-- Right Face (4) -->
+                <g transform="matrix(0.866, -0.5, 0, 1, 86.6, 100)">
+                    <rect width="100" height="100" fill="#41ABA3"/>
+                    <circle cx="30" cy="30" r="14" fill="#FFFFFF"/>
+                    <circle cx="70" cy="30" r="14" fill="#FFFFFF"/>
+                    <circle cx="30" cy="70" r="14" fill="#FFFFFF"/>
+                    <circle cx="70" cy="70" r="14" fill="#FFFFFF"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Yellow Die (Rightmost) -->
+        <div class="absolute bottom-1 right-0 w-24 h-[111px] rotate-12">
+            <svg viewBox="0 0 174 200" class="w-full h-full drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                <!-- Top Face (6) -->
+                <g transform="matrix(0.866, 0.5, -0.866, 0.5, 86.6, 0)">
+                    <rect width="100" height="100" fill="#FFF099"/>
+                    <circle cx="28" cy="25" r="11" fill="#0E1415"/>
+                    <circle cx="28" cy="50" r="11" fill="#0E1415"/>
+                    <circle cx="28" cy="75" r="11" fill="#0E1415"/>
+                    <circle cx="72" cy="25" r="11" fill="#0E1415"/>
+                    <circle cx="72" cy="50" r="11" fill="#0E1415"/>
+                    <circle cx="72" cy="75" r="11" fill="#0E1415"/>
+                </g>
+                <!-- Left Face (1) -->
+                <g transform="matrix(0.866, 0.5, 0, 1, 0, 50)">
+                    <rect width="100" height="100" fill="#FFE66D"/>
+                    <circle cx="50" cy="50" r="14" fill="#0E1415"/>
+                </g>
+                <!-- Right Face (2) -->
+                <g transform="matrix(0.866, -0.5, 0, 1, 86.6, 100)">
+                    <rect width="100" height="100" fill="#E6CF62"/>
+                    <circle cx="30" cy="30" r="14" fill="#0E1415"/>
+                    <circle cx="70" cy="70" r="14" fill="#0E1415"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="relative z-10 flex flex-col p-8 md:p-16 max-w-7xl w-full mx-auto min-h-screen">
+        
+        <!-- Home View -->
+        <div id="home-view" class="flex-grow flex flex-col justify-center max-w-2xl mt-16 md:mt-0">
+            <!-- Header / University -->
+            <div class="absolute top-8 left-8 md:top-16 md:left-16">
+                <p class="text-xs md:text-sm font-semibold tracking-widest uppercase text-brand-mid">Royal University of Phnom Penh</p>
+            </div>
+
+            <!-- Header / Instructor -->
+            <div class="absolute top-8 right-8 md:top-16 md:right-16 text-right">
+                <p class="text-sm font-medium tracking-wide text-brand-dark uppercase">Instructor: Vanny Khon</p>
+            </div>
+
+            <!-- Course Title -->
+            <div class="mb-8">
+                <h2 class="text-xl md:text-2xl font-medium mb-1 text-brand-dark">Introduction to</h2>
+                <h1 class="text-4xl md:text-5xl font-serif font-bold tracking-tight mb-6 text-brand-dark">STATISTICS</h1>
+                
+                <p class="text-base leading-relaxed text-brand-dark">
+                    In this course we study statistics as a necessary tools to help us understand the world and make decisions in the face of uncertainty. The course focus on descriptive and inferential statistics.
+                </p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="mt-8 flex flex-col space-y-4">
+                <a href="#" onclick="event.preventDefault(); openPage('announcements')" class="group flex items-baseline gap-4 w-max">
+                    <span class="font-serif text-lg md:text-xl text-brand-mid group-hover:text-brand-dark transition-colors duration-300">01</span>
+                    <span class="font-serif text-lg md:text-xl text-brand-dark decoration-brand-mid decoration-1 underline-offset-4 group-hover:underline transition-all duration-300">Announcements</span>
+                </a>
+                <a href="#" onclick="event.preventDefault(); openPage('materials')" class="group flex items-baseline gap-4 w-max">
+                    <span class="font-serif text-lg md:text-xl text-brand-mid group-hover:text-brand-dark transition-colors duration-300">02</span>
+                    <span class="font-serif text-lg md:text-xl text-brand-dark decoration-brand-mid decoration-1 underline-offset-4 group-hover:underline transition-all duration-300">Materials</span>
+                </a>
+                <a href="#" onclick="event.preventDefault(); openPage('work')" class="group flex items-baseline gap-4 w-max">
+                    <span class="font-serif text-lg md:text-xl text-brand-mid group-hover:text-brand-dark transition-colors duration-300">03</span>
+                    <span class="font-serif text-lg md:text-xl text-brand-dark decoration-brand-mid decoration-1 underline-offset-4 group-hover:underline transition-all duration-300">Work</span>
+                </a>
+                <a href="https://script.google.com/macros/s/AKfycbw-BXEol-qqv37GRzTrzLaj3Q3fZe5Z0Hxu-LdU0sFbQsTA3NYocRh61JDl-WmE8qZ6/exec" target="_blank" class="group flex items-baseline gap-4 w-max">
+                    <span class="font-serif text-lg md:text-xl text-brand-mid group-hover:text-brand-dark transition-colors duration-300">04</span>
+                    <span class="font-serif text-lg md:text-xl text-brand-dark decoration-brand-mid decoration-1 underline-offset-4 group-hover:underline transition-all duration-300">Attendance</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Subpage View (Hidden by default) -->
+        <div id="subpage-view" class="hidden flex-grow flex flex-col justify-start max-w-3xl">
+            <button onclick="goHome()" class="mb-10 text-brand-mid hover:text-brand-dark font-medium tracking-wider text-xs md:text-sm uppercase transition-colors duration-300 w-fit flex items-center gap-2 group">
+                <span class="transform transition-transform group-hover:-translate-x-1">←</span> Back to Home
+            </button>
+
+            <div id="subpage-content" class="w-full">
+                <!-- Reduced font size for subpage title -->
+                <h2 id="page-title" class="font-serif text-3xl md:text-4xl mb-4 text-brand-dark font-bold"></h2>
+                <div class="w-12 h-0.5 bg-brand-mid mb-10"></div>
+                
+                <div id="list-container" class="space-y-6 flex flex-col">
+                    <!-- Content injected via JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Mock Data Engine
+        const pageData = {
+            announcements: {
+                title: 'Announcements',
+                items: [
+                    { title: 'Please read "Descriptive and Inferential Statistics" and do "Descriptive and Inferential Statistics: Practice" by Monday.', meta: 'Important Notice' }
+                ]
+            },
+            materials: {
+                title: 'Materials',
+                items: [
+                    { title: 'Descriptive and Inferential Statistics', url: 'https://script.google.com/macros/s/AKfycbxYJ9dUkBVeHPPwD-MIF-wQUxsVjAl72XyH-UwFVU4O2giE6b_wYIYDXKHpR3RgA500/exec' }
+                ]
+            },
+            work: {
+                title: 'Work',
+                items: [
+                    { title: 'Descriptive and Inferential Statistics: Practice', meta: 'Due by Monday', url: 'https://script.google.com/macros/s/AKfycby-5ZON4pfn0EkwVljcNvsW-5-dgfviXoEBd6U8OwQb6QrDqMNQgMegXRRhoMjia77DWw/exec' }
+                ]
+            }
+        };
+
+        const homeView = document.getElementById('home-view');
+        const subpageView = document.getElementById('subpage-view');
+        const pageTitle = document.getElementById('page-title');
+        const listContainer = document.getElementById('list-container');
+        const artSquares = document.getElementById('art-squares');
+
+        function openPage(pageKey) {
+            const data = pageData[pageKey];
+            if (!data) return;
+
+            pageTitle.innerText = data.title;
+            
+            let html = '';
+            data.items.forEach((item, index) => {
+                const numStr = String(index + 1).padStart(2, '0');
+                const linkHref = item.url ? item.url : 'javascript:void(0)';
+                const linkTarget = item.url ? 'target="_blank"' : '';
+                
+                html += `
+                <div class="group relative py-2 w-max max-w-full">
+                    <a href="${linkHref}" ${linkTarget} class="flex items-baseline gap-4">
+                        <span class="font-serif text-brand-mid text-sm md:text-base group-hover:text-brand-dark transition-colors duration-300">${numStr}</span>
+                        <div>
+                            <span class="block text-brand-dark font-serif text-base md:text-lg decoration-brand-mid decoration-1 underline-offset-4 group-hover:underline transition-all duration-300">
+                                ${item.title}
+                            </span>
+                            ${item.meta ? `<p class="text-xs text-brand-mid mt-1 font-sans">${item.meta}</p>` : ''}
+                        </div>
+                    </a>
+                </div>
+                `;
+            });
+            
+            listContainer.innerHTML = html;
+
+            // Transition
+            homeView.classList.add('hidden');
+            subpageView.classList.remove('hidden');
+            artSquares.classList.remove('opacity-90');
+            artSquares.classList.add('opacity-0');
+            
+            subpageView.style.opacity = '0';
+            setTimeout(() => {
+                subpageView.style.transition = 'opacity 0.4s ease';
+                subpageView.style.opacity = '1';
+            }, 50);
+        }
+
+        function goHome() {
+            subpageView.style.opacity = '0';
+            setTimeout(() => {
+                subpageView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+                
+                homeView.style.opacity = '0';
+                artSquares.classList.remove('opacity-0');
+                artSquares.classList.add('opacity-90');
+                setTimeout(() => {
+                    homeView.style.transition = 'opacity 0.4s ease';
+                    homeView.style.opacity = '1';
+                }, 50);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
